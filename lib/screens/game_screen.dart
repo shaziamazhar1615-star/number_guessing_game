@@ -1,3 +1,4 @@
+
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../database/database_helper.dart';
@@ -12,6 +13,7 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen> {
   int secretNumber = Random().nextInt(100) + 1;
   int attempts = 0;
+  int score = 0;
   bool isWon = false;
 
   String message = 'Guess a number between 1 and 100';
@@ -38,6 +40,7 @@ class _GameScreenState extends State<GameScreen> {
     if (guess == secretNumber) {
       setState(() {
         isWon = true;
+        score += 10;
         message = 'Congratulations! You Won!';
       });
 
@@ -79,32 +82,78 @@ class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Guessing Game')),
+      backgroundColor: Colors.blue.shade50,
+      appBar: AppBar(
+        title: const Text('Guessing Game'),
+        centerTitle: true,
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+      ),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(message),
+              const Icon(
+                Icons.emoji_events,
+                size: 70,
+                color: Colors.orange,
+              ),
+
+              const SizedBox(height: 15),
+
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
               const SizedBox(height: 20),
+
+              Text(
+                'Score: $score',
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green,
+                ),
+              ),
+
+              Text(
+                'Attempts: $attempts',
+                style: const TextStyle(fontSize: 18),
+              ),
+
+              const SizedBox(height: 20),
+
               TextField(
                 controller: controller,
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
                   hintText: 'Enter your guess',
                   border: OutlineInputBorder(),
+                  filled: true,
+                  fillColor: Colors.white,
                 ),
               ),
+
               const SizedBox(height: 15),
+
               ElevatedButton(
                 onPressed: isWon ? null : checkGuess,
                 child: const Text('Check Guess'),
               ),
-              Text('Attempts: $attempts'),
-              ElevatedButton(
+
+              const SizedBox(height: 10),
+
+              ElevatedButton.icon(
                 onPressed: restartGame,
-                child: const Text('Restart Game'),
+                icon: const Icon(Icons.refresh),
+                label: const Text('Play Again'),
               ),
             ],
           ),

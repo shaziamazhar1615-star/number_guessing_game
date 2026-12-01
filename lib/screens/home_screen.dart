@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'game_screen.dart';
 import 'history_screen.dart';
@@ -8,30 +9,45 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.blue.shade50,
       appBar: AppBar(
         title: const Text('Number Guessing Game'),
+        centerTitle: true,
         backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.games, size: 100, color: Colors.blue),
+            const Icon(
+              Icons.emoji_events,
+              size: 110,
+              color: Colors.orange,
+            ),
 
             const SizedBox(height: 20),
 
             const Text(
-              'Welcome to Number Guessing Game!',
-              textAlign: TextAlign.center,
+              'Welcome Player!',
               style: TextStyle(
-                fontSize: 22,
+                fontSize: 28,
                 fontWeight: FontWeight.bold,
               ),
             ),
 
+            const SizedBox(height: 10),
+
+            const Text(
+              'Guess the correct number and win!',
+              style: TextStyle(fontSize: 16),
+            ),
+
             const SizedBox(height: 30),
 
-            ElevatedButton(
+            ElevatedButton.icon(
+              icon: const Icon(Icons.play_arrow),
+              label: const Text('Start Game'),
               onPressed: () {
                 Navigator.push(
                   context,
@@ -40,12 +56,13 @@ class HomeScreen extends StatelessWidget {
                   ),
                 );
               },
-              child: const Text('Start Game'),
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: 15),
 
-            ElevatedButton(
+            ElevatedButton.icon(
+              icon: const Icon(Icons.history),
+              label: const Text('Game History'),
               onPressed: () {
                 Navigator.push(
                   context,
@@ -54,7 +71,6 @@ class HomeScreen extends StatelessWidget {
                   ),
                 );
               },
-              child: const Text('Game History'),
             ),
           ],
         ),
