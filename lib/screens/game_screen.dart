@@ -14,7 +14,9 @@ class _GameScreenState extends State<GameScreen> {
   int secretNumber = Random().nextInt(100) + 1;
   int attempts = 0;
   int score = 0;
+
   bool isWon = false;
+  bool isGameOver = false;
 
   String message = 'Guess a number between 1 and 100';
 
@@ -31,7 +33,7 @@ class _GameScreenState extends State<GameScreen> {
       return;
     }
 
-    if (isWon) return;
+    if (isWon || isGameOver) return;
 
     setState(() {
       attempts++;
@@ -52,6 +54,11 @@ class _GameScreenState extends State<GameScreen> {
           message = 'You Won! But history could not be saved.';
         });
       }
+    } else if (attempts >= 10) {
+      setState(() {
+        isGameOver = true;
+        message = 'Game Over! Number was $secretNumber';
+      });
     } else {
       setState(() {
         message = guess < secretNumber
@@ -67,7 +74,9 @@ class _GameScreenState extends State<GameScreen> {
     setState(() {
       secretNumber = Random().nextInt(100) + 1;
       attempts = 0;
+      score = 0;
       isWon = false;
+      isGameOver = false;
       message = 'Guess a number between 1 and 100';
       controller.clear();
     });
@@ -123,10 +132,7 @@ class _GameScreenState extends State<GameScreen> {
                 ),
               ),
 
-              Text(
-                'Attempts: $attempts',
-                style: const TextStyle(fontSize: 18),
-              ),
+              Text('Attempts: $attempts / 10'),
 
               const SizedBox(height: 20),
 
@@ -144,7 +150,7 @@ class _GameScreenState extends State<GameScreen> {
               const SizedBox(height: 15),
 
               ElevatedButton(
-                onPressed: isWon ? null : checkGuess,
+                onPressed: (isWon || isGameOver) ? null : checkGuess,
                 child: const Text('Check Guess'),
               ),
 
@@ -153,7 +159,7 @@ class _GameScreenState extends State<GameScreen> {
               ElevatedButton.icon(
                 onPressed: restartGame,
                 icon: const Icon(Icons.refresh),
-                label: const Text('Play Again'),
+                label: const Text('Restart Game'),
               ),
             ],
           ),
